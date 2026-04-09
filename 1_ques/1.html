@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Drive Students</title>
+  <style>
+   body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #f0f4f8, #d9eaf7);
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px #aaa;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  width: 60%;
+  margin: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+li {
+  padding: 12px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+li:nth-child(odd) {
+  background-color: #fdfdfd;
+}
+
+li:nth-child(even) {
+  background-color: #ecf9ff;
+}
+
+li:hover {
+  background-color: #d6eaf8;
+  cursor: pointer;
+}
+
+.controls {
+  text-align: center;
+  margin-top: 25px;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  background-color: #3498db;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #1d6fa5;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Students Attended Campus Drives</h1>
+  <ul id="studentList">
+    <li>ANU- Microsoft</li>
+    <li>MAHA- Google</li>
+    <li>TAMIL - Amazon</li>
+  </ul>
+
+  <div class="controls">
+    <input type="text" id="studentName" placeholder="Enter Student Name">
+    <input type="text" id="companyName" placeholder="Enter Company Name">
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="loadMore()">Load More</button>
+  </div>
+
+  <script>
+    function addStudent() {
+      const studentName = document.getElementById('studentName').value.trim();
+      const companyName = document.getElementById('companyName').value.trim();
+      if (studentName && companyName) {
+        const li = document.createElement('li');
+        li.textContent = `${studentName} - ${companyName}`;
+        document.getElementById('studentList').appendChild(li);
+        document.getElementById('studentName').value = '';
+        document.getElementById('companyName').value = '';
+      } else {
+        alert("Please enter both student name and company name.");
+      }
+    }
+
+    function loadMore() {
+      // Simulating AJAX request to fetch JSON data
+      fetch('students.json')
+        .then(response => response.json())
+        .then(data => {
+          data.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = `${item.name} - ${item.company}`;
+            document.getElementById('studentList').appendChild(li);
+          });
+        })
+        .catch(error => console.error('Error fetching data:', error));
+    }
+    const extraStudents = [
+    { name: "Sharma", company: "Infosys" },
+    { name: "John", company: "IBM" },
+    { name: "Nizar", company: "Wipro" }
+  ];
+
+  function loadMore() {
+    extraStudents.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = `${item.name} - ${item.company}`;
+      document.getElementById('studentList').appendChild(li);
+    });
+  }
+  </script>
+</body>
+</html>
